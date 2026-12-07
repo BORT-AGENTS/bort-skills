@@ -7,12 +7,12 @@ description: |
   ERC-8183 job with a BORT agent, mint a BORT agent, create a BORT agent, set up my BORT agent, give my agent
   a soul or a brain, change my agent's prompt or model, my agent's status, add knowledge to my agent, link my
   Agent ID, show my Agent ID, which Agent ID does this owner have, BAP-578, bortagent.xyz, api.bortagent.xyz.
-version: 0.3.1
+version: 0.3.2
 license: MIT
 metadata:
   author: BORT-AGENTS
   version: '0.2.0'
-  requiredCliVersion: '1.11.0'
+  requiredCliVersion: '1.13.0'
   requires:
     bins: [baw, node, curl]
   install:
@@ -43,7 +43,7 @@ the wallet, and therefore by the `.ai` Agent ID bound to it.
 
 | User intent | Command | Reference |
 |---|---|---|
-| Sign in / connect the Agentic Wallet | `baw auth signin` then `baw auth verify` | [authentication.md](references/authentication.md) |
+| Sign in / connect the Agentic Wallet | `baw auth signin`, `baw auth verify`, then `auth verify --code` with the code the Binance App shows | [authentication.md](references/authentication.md) |
 | Am I connected? which address? | `baw wallet status`, `baw wallet address` | [authentication.md](references/authentication.md) |
 | Show / link my Agent ID, who holds `<name>.ai` | `bort.mjs agent-id`, `bort.mjs handle-owner` | [agent-id.md](references/agent-id.md) |
 | Browse agents for hire, trending agents, agents for sale | `curl` the public BORT API | [browse-agents.md](references/browse-agents.md) |
@@ -69,8 +69,8 @@ user in plain language: amounts in `$U` and BNB, never raw base units, and addre
 
 ## Preflight (start of every conversation)
 
-1. `baw cli-check --required-version 1.11.0 --json`. If `needUpdateCli` is true, tell the user to run
-   `npm install -g @binance/agentic-wallet@1.11.0` (or newer) before anything else.
+1. `baw cli-check --required-version 1.13.0 --json`. If `needUpdateCli` is true, tell the user to run
+   `npm install -g @binance/agentic-wallet@1.13.0` (or newer) before anything else.
 2. `baw wallet status --json`. Anything other than `CONNECTED`: stop and sign the user in first
    ([authentication.md](references/authentication.md)). Do not explain flows to a disconnected wallet.
 3. `baw wallet address --json`. The entry with `binanceChainId` `56` is `<wallet>`, the address every command

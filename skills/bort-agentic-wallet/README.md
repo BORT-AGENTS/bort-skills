@@ -20,7 +20,7 @@ separate install: `npm install -g @binance/agentic-wallet`.
 
 ## Requirements
 
-- `baw` (Binance Agentic Wallet CLI 1.11.0 or newer), signed in. Developer Mode in the Binance App for the
+- `baw` (Binance Agentic Wallet CLI 1.13.0 or newer), signed in. Developer Mode in the Binance App for the
   mint and hire flows and for the owner session (it is signed with `baw sign-message`).
 - Node 18 or newer and `curl`.
 - BNB on BSC for gas and the mint fee; `$U` on BSC for payments and job budgets.

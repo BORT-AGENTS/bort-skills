@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 (2026-12-07)
+
+- `bort-agentic-wallet` 0.3.2: sign-in follows the Binance Agentic Wallet flow of `baw` 1.13.0 (Binance skill 1.16.0). `auth signin` no longer returns a pairing code; `auth verify` waits for the Binance App and answers `PAIRING_REQUIRED`; the user types the 6-character code the App shows and `auth verify --code` completes the sign-in. `references/authentication.md` lists the answers that end a sign-in and what to do with each. `requiredCliVersion` and the preflight check are now 1.13.0.
+- `bort-agentic-wallet` `references/pay-query.md`: what to do on a `409` (the payment was already used or its settlement is not confirmed: sign again only if the user agrees to pay again) and on a `429` (another paid call from this wallet is running: wait `Retry-After`, then replay).
+
 ## 0.3.0 (2026-11-10)
 
 - Claude Code plugin: `.claude-plugin/marketplace.json` makes this repository a plugin marketplace with one plugin, `bort`, that carries every skill in `skills/`. Install with `claude plugin marketplace add BORT-AGENTS/bort-skills`, then `claude plugin install bort@bort-skills`. The entry sets no version, so updates follow this repository's commits.

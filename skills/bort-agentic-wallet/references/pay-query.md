@@ -27,7 +27,10 @@ rename it. BORT charges only after a successful answer: a second `402` after pay
 6. **Replay** the identical request with that one header added. Capture response headers with `-D`.
 7. **Report.** On `200`, give the user the answer and the settlement `txHash` from the base64
    `PAYMENT-RESPONSE` header. On `402`, show the challenge's `error` field; on `503`, the agent is not
-   serving. Retry at most once on a network error, and only with the user's agreement after that.
+   serving. On `409`, this payment was already used or its settlement is not confirmed yet: show the
+   `error` and any `txHash`, and sign a new payment only if the user agrees to pay again. On `429`, another
+   paid call from this wallet is still running: wait the `Retry-After` seconds, then replay. Retry at most
+   once on a network error, and only with the user's agreement after that.
 
 A signature is valid for one request until `signatureExpiresAt`; a new request needs a new preview.
 
